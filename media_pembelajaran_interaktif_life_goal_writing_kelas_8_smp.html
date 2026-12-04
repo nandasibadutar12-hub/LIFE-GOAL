@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Bahasa Inggris Kelas 8: My Life Goal (Writing)</title>
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & RESET (Cognitive Load Theory: Clean, Low-Distraction UI)
+           ========================================================================== */
+        :root {
+            --primary: #3730a3;        /* Indigo 800 - Fokus & Akademis */
+            --primary-light: #e0e7ff;  /* Indigo 100 */
+            --primary-hover: #312e81;  /* Indigo 900 */
+            --secondary: #0f766e;      /* Teal 700 - Menenangkan */
+            --secondary-light: #ccfbf1;/* Teal 100 */
+            --bg-main: #f8fafc;        /* Slate 50 - Lembut di mata */
+            --bg-card: #ffffff;
+            --text-main: #1e293b;      /* Slate 800 */
+            --text-muted: #475569;     /* Slate 600 */
+            --border: #cbd5e1;         /* Slate 300 */
+            --success: #15803d;        /* Green 700 */
+            --success-bg: #dcfce7;     /* Green 100 */
+            --warning: #b45309;        /* Amber 700 - Scaffolding Hint */
+            --warning-bg: #fef3c7;     /* Amber 100 */
+            --danger: #b91c1c;         /* Red 700 */
+            --danger-bg: #fee2e2;      /* Red 100 */
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================================================
+           HEADER & WIZARD PROGRESS BAR (Chunking & Orientation)
+           ========================================================================== */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .header-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-badge {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .font-controls {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .font-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.35rem 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            font-size: 0.85rem;
+        }
+
+        .font-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        /* Stepper Navigation */
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .step-btn {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.65rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .step-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .step-btn.completed {
+            border-color: var(--secondary);
+            background: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .step-num {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.85;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           MAIN CONTAINER & CARDS
+           ========================================================================== */
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 0 1.25rem 3rem;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-tag {
+            display: inline-block;
+            background: var(--secondary-light);
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+        }
+
+        /* ==========================================================================
+           INTERACTIVE ELEMENTS & TOUCH-FRIENDLY BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.4rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+            min-height: 48px; /* Touch target size for Smartboard/Mobile */
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #115e59;
+        }
+
+        .btn-outline {
+            background: white;
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-warning {
+            background: var(--warning-bg);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+            min-height: 40px;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           STAGE 1: APERSEPSI & STIMULATION
+           ========================================================================== */
+        .dream-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.85rem;
+            margin: 1.25rem 0;
+        }
+
+        .dream-card {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dream-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .dream-card.selected {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.15);
+        }
+
+        .dream-icon {
+            font-size: 2rem;
+        }
+
+        .dream-en {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .dream-id {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .input-group {
+            margin: 1.25rem 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .reflection-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.15rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-top: 1rem;
+        }
+
+        /* ==========================================================================
+           STAGE 2: EKSPLORASI KONSEP (Progressive Disclosure Tabs)
+           ========================================================================== */
+        .sub-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .sub-tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.65rem 1.1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s;
+        }
+
+        .sub-tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sub-content {
+            display: none;
+        }
+
+        .sub-content.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        /* Hamburger Paragraph Visual */
+        .burger-layer {
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            margin-bottom: 0.85rem;
+            border: 2px solid;
+        }
+
+        .burger-top {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        .burger-mid {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .burger-bot {
+            background: #e0e7ff;
+            border-color: #4f46e5;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background: rgba(255,255,255,0.85);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin: 0.2rem 0.2rem 0.2rem 0;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Mechanics Grid */
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .mech-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+        }
+
+        .example-wrong {
+            color: var(--danger);
+            text-decoration: line-through;
+            font-size: 0.92rem;
+            display: block;
+            margin-top: 0.4rem;
+        }
+
+        .example-right {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        /* Differentiated Model Texts & Interactive Highlighter */
+        .level-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 0.7rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .level-btn.active {
+            border-color: var(--secondary);
+            background: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .highlight-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+        }
+
+        .hl-toggle {
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .hl-toggle.active[data-type="topic"] { background: #fef08a; border-color: #ca8a04; color: #854d0e; }
+        .hl-toggle.active[data-type="connector"] { background: #bae6fd; border-color: #0284c7; color: #075985; }
+        .hl-toggle.active[data-type="future"] { background: #bbf7d0; border-color: #16a34a; color: #166534; }
+        .hl-toggle.active[data-type="mechanics"] { background: #fbcfe8; border-color: #db2777; color: #9d174d; }
+
+        .model-paragraph-box {
+            background: white;
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .hl-topic.show { background-color: #fef08a; padding: 2px 4px; border-radius: 4px; }
+        .hl-connector.show { background-color: #bae6fd; padding: 2px 4px; border-radius: 4px; font-weight: 700; }
+        .hl-future.show { background-color: #bbf7d0; padding: 2px 4px; border-radius: 4px; }
+        .hl-mechanics.show { border-bottom: 3px solid #db2777; font-weight: 700; color: #9d174d; }
+
+        /* ==========================================================================
+           STAGE 3: AKTIVITAS INTERAKTIF & KUIS DIAGNOSTIK
+           ========================================================================== */
+        .scramble-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin: 1rem 0;
+        }
+
+        .scramble-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .scramble-text {
+            flex: 1;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .scramble-actions {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .move-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .move-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+        }
+
+        .move-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Quiz Options */
+        .quiz-question-card {
+            border-top: 2px solid var(--bg-main);
+            padding-top: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .quiz-prompt {
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            margin: 0.75rem 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 0.9rem 1.1rem;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-btn.selected-wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .option-btn.selected-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Diagnostic Feedback Box */
+        .feedback-box {
+            margin-top: 1rem;
+            padding: 1.15rem;
+            border-radius: var(--radius-md);
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback-box.error {
+            background: var(--warning-bg);
+            border: 2px solid #f59e0b;
+            color: #78350f;
+        }
+
+        .feedback-box.success {
+            background: var(--success-bg);
+            border: 2px solid #16a34a;
+            color: #14532d;
+        }
+
+        .hint-step {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            margin-top: 0.65rem;
+            border-left: 3px solid var(--warning);
+        }
+
+        /* ==========================================================================
+           STAGE 4: WRITING STUDIO (Differentiation & Rule-Based Auto-Checker)
+           ========================================================================== */
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .mode-card {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            background: var(--bg-main);
+        }
+
+        .mode-card.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .word-bank {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.5rem;
+        }
+
+        .word-chip {
+            background: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .word-chip:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .guided-fields {
+            display: grid;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .checker-report {
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            margin-top: 1.25rem;
+            border: 2px solid var(--border);
+            display: none;
+        }
+
+        .checker-report.show {
+            display: block;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .score-badge {
+            display: inline-block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-md);
+            background: var(--primary);
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+
+        .export-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        /* Toast Notification (Replaces alert()) */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--text-main);
+            color: white;
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Print Styles for Life Goal Card */
+        @media print {
+            header, .nav-footer, .mode-switch, .word-bank, .export-actions, .btn {
+                display: none !important;
+            }
+            body { background: white; }
+            .card { box-shadow: none; border: 2px solid #000; }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            .stepper {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .mode-switch {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 1.35rem; }
+            .card { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         HEADER & PROGRESS WIZARD
+         ====================================================================== -->
+    <header>
+        <div class="header-container">
+            <div class="header-top">
+                <div class="brand">
+                    <span class="brand-badge">ENGLISH GRADE 8</span>
+                    <span class="brand-title">Writing: My Life Goal</span>
+                </div>
+                <div class="font-controls" aria-label="Pengaturan Ukuran Teks">
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Ukuran Teks:</span>
+                    <button class="font-btn" onclick="changeFontSize(-1)" title="Perkecil Teks">A-</button>
+                    <button class="font-btn" onclick="changeFontSize(0)" title="Ukuran Normal">A</button>
+                    <button class="font-btn" onclick="changeFontSize(1)" title="Perbesar Teks (Smartboard)">A+</button>
+                </div>
+            </div>
+
+            <nav class="stepper" aria-label="Tahapan Pembelajaran">
+                <button class="step-btn active" id="nav-step-1" onclick="goToStep(1)">
+                    <span class="step-num">Tahap 1 • Stimulation</span>
+                    <span class="step-label">1. Apersepsi</span>
+                </button>
+                <button class="step-btn" id="nav-step-2" onclick="goToStep(2)">
+                    <span class="step-num">Tahap 2 • Exploration</span>
+                    <span class="step-label">2. Konsep & Model</span>
+                </button>
+                <button class="step-btn" id="nav-step-3" onclick="goToStep(3)">
+                    <span class="step-num">Tahap 3 • Verification</span>
+                    <span class="step-label">3. Latihan Diagnostik</span>
+                </button>
+                <button class="step-btn" id="nav-step-4" onclick="goToStep(4)">
+                    <span class="step-num">Tahap 4 • Generalization</span>
+                    <span class="step-label">4. Bengkel Menulis</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================================================================
+             TAHAP 1: APERSEPSI & PERTANYAAN PEMANTIK (STIMULATION)
+             ================================================================== -->
+        <section id="step-1" class="section-panel active">
+            <div class="card">
+                <span class="phase-tag">Discovery Learning • Fase 1: Stimulation</span>
+                <h1>Hello, Future Leaders! Apa Tujuan Hidupmu?</h1>
+                <p class="subtitle">
+                    Setiap orang hebat memulai langkahnya dari sebuah impian (<strong>Life Goal</strong>). Hari ini kamu akan belajar menyusun satu paragraf bahasa Inggris yang padu dan benar tentang tujuan hidupmu.
+                </p>
+
+                <h3>Langkah 1: Pilih atau ketik profesi/impian masa depanmu!</h3>
+                <div class="dream-grid" id="dream-grid">
+                    <div class="dream-card" onclick="selectDream(this, 'Software Engineer', 'Insinyur Perangkat Lunak')">
+                        <span class="dream-icon">💻</span>
+                        <span class="dream-en">Software Engineer</span>
+                        <span class="dream-id">Programmer / IT</span>
+                    </div>
+                    <div class="dream-card" onclick="selectDream(this, 'Doctor', 'Dokter')">
+                        <span class="dream-icon">🩺</span>
+                        <span class="dream-en">Doctor</span>
+                        <span class="dream-id">Dokter</span>
+                    </div>
+                    <div class="dream-card" onclick="selectDream(this, 'Entrepreneur', 'Pengusaha')">
+                        <span class="dream-icon">🚀</span>
+                        <span class="dream-en">Entrepreneur</span>
+                        <span class="dream-id">Pengusaha</span>
+                    </div>
+                    <div class="dream-card" onclick="selectDream(this, 'Content Creator', 'Kreator Konten')">
+                        <span class="dream-icon">🎥</span>
+                        <span class="dream-en">Content Creator</span>
+                        <span class="dream-id">Kreator Konten</span>
+                    </div>
+                    <div class="dream-card" onclick="selectDream(this, 'Chef', 'Koki Profesional')">
+                        <span class="dream-icon">👨‍🍳</span>
+                        <span class="dream-en">Professional Chef</span>
+                        <span class="dream-id">Koki Profesional</span>
+                    </div>
+                    <div class="dream-card" onclick="selectDream(this, 'Architect', 'Arsitek')">
+                        <span class="dream-icon">🏛️</span>
+                        <span class="dream-en">Architect</span>
+                        <span class="dream-id">Arsitek</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="custom-dream">Atau tuliskan tujuan hidup/profesi impianmu sendiri (dalam Bahasa Inggris):</label>
+                    <input type="text" id="custom-dream" placeholder="Contoh: a wildlife photographer, a pilot, a teacher..." oninput="updateDreamPreview()">
+                </div>
+
+                <div class="input-group">
+                    <label for="starter-reason">Pertanyaan Pemantik: Mengapa tujuan hidup itu penting bagimu, dan usaha apa yang perlu kamu lakukan mulai sekarang?</label>
+                    <textarea id="starter-reason" rows="2" placeholder="Tulis singkat dalam Bahasa Indonesia atau Inggris..."></textarea>
+                </div>
+
+                <div class="reflection-box" id="dream-feedback">
+                    <strong>💡 Kalimat Awalmu (Preview):</strong><br>
+                    <span id="dream-sentence-preview">Pilih salah satu kartu impian di atas untuk melihat bagaimana kalimat bahasa Inggrisnya terbentuk!</span>
+                </div>
+
+                <div class="nav-footer">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Tujuan Pembelajaran: Menyajikan paragraf <em>Life Goal</em> sesuai kaidah penulisan.</span>
+                    <button class="btn btn-primary" onclick="goToStep(2)">Lanjut ke Eksplorasi Konsep →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAHAP 2: EKSPLORASI KONSEP BERTAHAP (PROBLEM STATEMENT & DATA COLLECTION)
+             ================================================================== -->
+        <section id="step-2" class="section-panel">
+            <div class="card">
+                <span class="phase-tag">Discovery Learning • Fase 2 & 3: Exploration</span>
+                <h1>Membedah Anatomi Paragraf "Life Goal"</h1>
+                <p class="subtitle">
+                    Agar mudah dipahami, materi dibagi menjadi 3 kartu kecil (<em>chunking</em>). Klik setiap tab secara berurutan untuk menemukan polanya!
+                </p>
+
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn active" onclick="switchSubTab(0)">A. Struktur Paragraf (Hamburger)</button>
+                    <button class="sub-tab-btn" onclick="switchSubTab(1)">B. Kaidah Penulisan (Mechanics)</button>
+                    <button class="sub-tab-btn" onclick="switchSubTab(2)">C. Contoh Model Berdiferensiasi</button>
+                </div>
+
+                <!-- SUB-TAB A: STRUKTUR PARAGRAF -->
+                <div class="sub-content active" id="sub-0">
+                    <p style="margin-bottom: 1rem;">Sebuah paragraf yang baik memiliki 3 bagian utama seperti lapisan <strong>Burger</strong>:</p>
+
+                    <div class="burger-layer burger-top">
+                        <h3>1. Topic Sentence (Kalimat Utama - Roti Atas)</h3>
+                        <p>Menyatakan secara langsung apa tujuan hidupmu di masa depan. Gunakan pola kalimat berikut:</p>
+                        <div style="margin-top: 0.5rem;">
+                            <span class="formula-pill">I want to be a/an [profesi].</span>
+                            <span class="formula-pill">My life goal is to become a/an [profesi].</span>
+                            <span class="formula-pill">I hope to be a/an [profesi].</span>
+                        </div>
+                    </div>
+
+                    <div class="burger-layer burger-mid">
+                        <h3>2. Supporting Sentences (Kalimat Penjelas - Isi Burger)</h3>
+                        <p>Berisi <strong>alasan</strong> (mengapa memilih impian itu) dan <strong>rencana tindakan</strong> (usaha yang akan dilakukan). Gunakan <em>Simple Present Tense</em> dan <em>Future Tense (will / am going to)</em>:</p>
+                        <div style="margin-top: 0.5rem;">
+                            <span class="formula-pill">I want this because + [alasan].</span>
+                            <span class="formula-pill">First, I will + [kata kerja dasar / V1].</span>
+                            <span class="formula-pill">Next, I am going to + [V1].</span>
+                        </div>
+                    </div>
+
+                    <div class="burger-layer burger-bot">
+                        <h3>3. Concluding Sentence (Kalimat Penutup - Roti Bawah)</h3>
+                        <p>Menutup paragraf dengan harapan, keyakinan, atau kesimpulan singkat:</p>
+                        <div style="margin-top: 0.5rem;">
+                            <span class="formula-pill">I believe I can achieve my dream.</span>
+                            <span class="formula-pill">Therefore, I will never give up.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB B: KAIDAH PENULISAN (WRITING MECHANICS) -->
+                <div class="sub-content" id="sub-1">
+                    <p style="margin-bottom: 1rem;">Menulis bukan hanya soal kosakata, tetapi juga kerapian aturan (<strong>Writing Mechanics</strong>):</p>
+
+                    <div class="mechanics-grid">
+                        <div class="mech-card">
+                            <h3>1. Capitalization (Huruf Kapital)</h3>
+                            <p style="font-size: 0.92rem;">Wajib menggunakan huruf kapital pada: <strong>awal kalimat</strong>, kata ganti <strong>"I" (saya)</strong> di mana pun posisinya, dan nama negara/kota.</p>
+                            <span class="example-wrong">✘ i want to be a doctor. my dream is big.</span>
+                            <span class="example-right">✔ I want to be a doctor. My dream is big.</span>
+                        </div>
+
+                        <div class="mech-card">
+                            <h3>2. Punctuation (Tanda Baca)</h3>
+                            <p style="font-size: 0.92rem;">Akhiri setiap kalimat pernyataan dengan <strong>titik (.)</strong>. Gunakan <strong>koma (,)</strong> setelah kata hubung urutan seperti <em>First, Next, Therefore,</em>.</p>
+                            <span class="example-wrong">✘ First I will study hard</span>
+                            <span class="example-right">✔ First, I will study hard.</span>
+                        </div>
+
+                        <div class="mech-card">
+                            <h3>3. Connectors (Kata Penghubung)</h3>
+                            <p style="font-size: 0.92rem;">Gunakan kata hubung agar kalimat mengalir logis:</p>
+                            <ul style="font-size: 0.9rem; margin-left: 1.2rem; margin-top: 0.4rem;">
+                                <li><strong>Because</strong> = karena (menjelaskan alasan)</li>
+                                <li><strong>First, / Next, / Finally,</strong> = urutan langkah</li>
+                                <li><strong>So / Therefore,</strong> = oleh karena itu</li>
+                            </ul>
+                        </div>
+
+                        <div class="mech-card">
+                            <h3>4. Pola Kata Kerja (Grammar Check)</h3>
+                            <p style="font-size: 0.92rem;">Setelah kata <strong>want to</strong> dan <strong>will</strong>, gunakan kata kerja bentuk pertama (Verb 1 tanpa imbuhan -ing/-ed).</p>
+                            <span class="example-wrong">✘ I will studying English every day.</span>
+                            <span class="example-right">✔ I will study English every day.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB C: CONTOH MODEL BERDIFERENSIASI -->
+                <div class="sub-content" id="sub-2">
+                    <p style="margin-bottom: 0.75rem;">Pilih tingkat kompleksitas contoh paragraf di bawah ini, lalu klik tombol sorot untuk mengamati bagian-bagiannya:</p>
+
+                    <div class="level-selector">
+                        <button class="level-btn active" onclick="selectModelLevel('basic', this)">🌱 Level 1: Dasar (Pemula)</button>
+                        <button class="level-btn" onclick="selectModelLevel('intermediate', this)">🌿 Level 2: Menengah</button>
+                        <button class="level-btn" onclick="selectModelLevel('advanced', this)">🌳 Level 3: Mahir</button>
+                    </div>
+
+                    <div class="highlight-controls">
+                        <span style="font-size: 0.85rem; font-weight: 700; align-self: center;">Sorot Unsur:</span>
+                        <button class="hl-toggle active" data-type="topic" onclick="toggleHighlight('topic', this)">🟡 Topic & Concluding</button>
+                        <button class="hl-toggle active" data-type="connector" onclick="toggleHighlight('connector', this)">🔵 Connectors</button>
+                        <button class="hl-toggle active" data-type="future" onclick="toggleHighlight('future', this)">🟢 Future Plans (will)</button>
+                        <button class="hl-toggle" data-type="mechanics" onclick="toggleHighlight('mechanics', this)">🩷 Kapital & Tanda Baca</button>
+                    </div>
+
+                    <div class="model-paragraph-box" id="model-text-container">
+                        <!-- Diisi secara dinamis oleh JS -->
+                    </div>
+
+                    <div id="model-translation" style="background: var(--bg-main); padding: 1rem; border-radius: var(--radius-md); font-size: 0.92rem; color: var(--text-muted);">
+                        <!-- Terjemahan dinamis -->
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-outline" onclick="goToStep(1)">← Kembali ke Apersepsi</button>
+                    <button class="btn btn-primary" onclick="goToStep(3)">Lanjut ke Latihan Diagnostik →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAHAP 3: AKTIVITAS INTERAKTIF & KUIS DIAGNOSTIK (VERIFICATION)
+             ================================================================== -->
+        <section id="step-3" class="section-panel">
+            <!-- AKTIVITAS 1: PARAGRAPH SCRAMBLE -->
+            <div class="card">
+                <span class="phase-tag">Discovery Learning • Fase 4: Verification (Aktivitas 1)</span>
+                <h1>Susun Kalimat Menjadi Paragraf Padu</h1>
+                <p class="subtitle">
+                    Urutkan 5 kalimat acak di bawah ini menjadi paragraf <em>Life Goal</em> yang logis (dari <strong>Topic Sentence</strong> hingga <strong>Concluding Sentence</strong>) menggunakan tombol panah ▲ / ▼.
+                </p>
+
+                <div class="scramble-list" id="scramble-container">
+                    <!-- Diisi oleh JS -->
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <button class="btn btn-secondary" onclick="checkScrambleOrder()">Periksa Urutan Paragraf</button>
+                    <button class="btn btn-outline btn-sm" onclick="resetScramble()">Acak Ulang</button>
+                </div>
+
+                <div class="feedback-box" id="scramble-feedback"></div>
+            </div>
+
+            <!-- AKTIVITAS 2: DETEKTIF KAIDAH PENULISAN (DIAGNOSTIC QUIZ) -->
+            <div class="card">
+                <span class="phase-tag">Discovery Learning • Fase 4: Verification (Aktivitas 2)</span>
+                <h2>Detektif Kaidah Penulisan (Umpan Balik Diagnostik)</h2>
+                <p class="subtitle">
+                    Pilih jawaban yang paling tepat. Jika jawabanmu belum tepat, perhatikan <strong>petunjuk scaffolding</strong> sebelum mencoba lagi!
+                </p>
+
+                <div id="quiz-container">
+                    <!-- Soal kuis dirender oleh JS -->
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-outline" onclick="goToStep(2)">← Kembali ke Konsep</button>
+                    <button class="btn btn-primary" onclick="goToStep(4)">Lanjut ke Bengkel Menulis →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAHAP 4: BENGKEL MENULIS TERBIMBING (GENERALIZATION)
+             ================================================================== -->
+        <section id="step-4" class="section-panel">
+            <div class="card">
+                <span class="phase-tag">Discovery Learning • Fase 5: Generalization</span>
+                <h1>Bengkel Menulis: My Life Goal Paragraph</h1>
+                <p class="subtitle">
+                    Sekarang giliranmu menyajikan paragraf tujuan hidupmu sendiri! Pilih mode bantuan yang paling nyaman untukmu (<strong>Diferensiasi Proses</strong>).
+                </p>
+
+                <!-- Pilihan Mode Diferensiasi -->
+                <div class="mode-switch">
+                    <div class="mode-card active" id="mode-card-guided" onclick="setWritingMode('guided')">
+                        <h3>🧩 Mode 1: Bantuan Terstruktur (Scaffolding)</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Dilengkapi pemandu kalimat per bagian (Topic, Reason, Plan, Conclusion) dan Bank Kata.</p>
+                    </div>
+                    <div class="mode-card" id="mode-card-independent" onclick="setWritingMode('independent')">
+                        <h3>✍️ Mode 2: Menulis Mandiri</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Kanvas paragraf bebas dengan daftar periksa (checklist) kaidah penulisan.</p>
+                    </div>
+                </div>
+
+                <!-- Bank Kata Interaktif (Klik untuk menyisipkan) -->
+                <div class="word-bank">
+                    <strong style="font-size: 0.9rem; color: var(--primary);">📚 Bank Kata & Frasa (Klik untuk menyisipkan ke tulisanmu):</strong>
+                    <div class="chip-container">
+                        <button type="button" class="word-chip" onclick="insertPhrase('My life goal is to become a ')">My life goal is to become a...</button>
+                        <button type="button" class="word-chip" onclick="insertPhrase('I want to be a ')">I want to be a...</button>
+                        <button type="button" class="word-chip" onclick="insertPhrase('because ')">because</button>
+                        <button type="button" class="word-chip" onclick="insertPhrase('First, I will ')">First, I will...</button>
+                        <button type="button" class="word-chip" onclick="insertPhrase('Next, I am going to ')">Next, I am going to...</button>
+                        <button type="button" class="word-chip" onclick="insertPhrase('Finally, ')">Finally,</button>
+                        <button type="button" class="word-chip" onclick="insertPhrase('Therefore, I will study hard to achieve my dream.')">Therefore, I will study hard...</button>
+                    </div>
+                </div>
+
+                <!-- Identitas Siswa -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
+                    <div>
+                        <label for="student-name" style="font-size: 0.9rem; font-weight: 600;">Nama Lengkap:</label>
+                        <input type="text" id="student-name" placeholder="Contoh: Raka Pratama">
+                    </div>
+                    <div>
+                        <label for="student-class" style="font-size: 0.9rem; font-weight: 600;">Kelas:</label>
+                        <input type="text" id="student-class" placeholder="Contoh: VIII-A">
+                    </div>
+                </div>
+
+                <!-- AREA MODE 1: GUIDED SCAFFOLDING -->
+                <div id="guided-editor" class="guided-fields">
+                    <div>
+                        <label for="g-topic">1. Topic Sentence (Tujuan hidupmu):</label>
+                        <input type="text" id="g-topic" placeholder="Contoh: My life goal is to become a software engineer." oninput="syncGuidedToParagraph()">
+                    </div>
+                    <div>
+                        <label for="g-reason">2. Supporting Sentence 1 (Alasan memilih tujuan tersebut):</label>
+                        <input type="text" id="g-reason" placeholder="Contoh: I want this job because I love technology and solving problems." oninput="syncGuidedToParagraph()">
+                    </div>
+                    <div>
+                        <label for="g-plan1">3. Supporting Sentence 2 (Langkah pertama yang akan dilakukan):</label>
+                        <input type="text" id="g-plan1" placeholder="Contoh: First, I will study mathematics and coding seriously." oninput="syncGuidedToParagraph()">
+                    </div>
+                    <div>
+                        <label for="g-plan2">4. Supporting Sentence 3 (Langkah selanjutnya):</label>
+                        <input type="text" id="g-plan2" placeholder="Contoh: Next, I am going to join a computer club at school." oninput="syncGuidedToParagraph()">
+                    </div>
+                    <div>
+                        <label for="g-conclusion">5. Concluding Sentence (Kalimat penutup / harapan):</label>
+                        <input type="text" id="g-conclusion" placeholder="Contoh: Therefore, I believe I can achieve my dream in the future." oninput="syncGuidedToParagraph()">
+                    </div>
+                </div>
+
+                <!-- AREA PARAGRAF UTAMA (Hasil gabungan Mode 1 atau Input langsung Mode 2) -->
+                <div class="input-group">
+                    <label for="final-paragraph" id="paragraph-label">Hasil Paragraf Utuh (Otomatis tergabung, dapat langsung kamu sunting):</label>
+                    <textarea id="final-paragraph" rows="6" placeholder="Tuliskan paragraf tujuan hidupmu di sini (minimal 4 kalimat)..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="evaluateWriting()">🔍 Periksa Kaidah Penulisan (Auto-Checker)</button>
+                    <button class="btn btn-outline" onclick="clearWriting()">Hapus / Reset</button>
+                </div>
+
+                <!-- LAPORAN AUTO-CHECKER -->
+                <div class="checker-report" id="checker-report">
+                    <div id="score-display"></div>
+                    <h3>Hasil Analisis Kaidah Penulisan:</h3>
+                    <div id="checklist-results" style="margin-top: 0.75rem;"></div>
+
+                    <div class="export-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="copyParagraph()">📋 Salin Teks</button>
+                        <button class="btn btn-outline btn-sm" onclick="downloadTxt()">💾 Unduh File (.txt)</button>
+                        <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak Kartu Tujuan Hidup</button>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-outline" onclick="goToStep(3)">← Kembali ke Latihan</button>
+                    <span style="color: var(--secondary); font-weight: 700;">🎉 Hebat! Kamu telah menyelesaikan seluruh alur belajar.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ==========================================================================
+           STATE MANAGEMENT & ACCESSIBILITY
+           ========================================================================== */
+        let currentStep = 1;
+        let baseFontSize = 16;
+        let writingMode = 'guided';
+        let lastFocusedInput = null;
+
+        // Track focused input for Word Bank insertion
+        document.addEventListener('focusin', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                lastFocusedInput = e.target;
+            }
+        });
+
+        function changeFontSize(delta) {
+            if (delta === 0) {
+                baseFontSize = 16;
+            } else {
+                baseFontSize = Math.min(22, Math.max(14, baseFontSize + delta * 2));
+            }
+            document.documentElement.style.fontSize = baseFontSize + 'px';
+            showToast(`Ukuran teks diatur ke ${baseFontSize}px`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        /* ==========================================================================
+           NAVIGATION (WIZARD STEPPER)
+           ========================================================================== */
+        function goToStep(stepNumber) {
+            // Mark previous step as completed
+            document.getElementById(`nav-step-${currentStep}`).classList.add('completed');
+
+            // Update active panel
+            document.querySelectorAll('.section-panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+
+            // Update stepper buttons
+            document.querySelectorAll('.step-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`nav-step-${stepNumber}`).classList.add('active');
+
+            currentStep = stepNumber;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==========================================================================
+           STAGE 1: APERSEPSI & STIMULATION LOGIC
+           ========================================================================== */
+        function selectDream(cardEl, dreamEn, dreamId) {
+            document.querySelectorAll('.dream-card').forEach(c => c.classList.remove('selected'));
+            cardEl.classList.add('selected');
+
+            const article = /^[aeiou]/i.test(dreamEn) ? 'an' : 'a';
+            const formatted = `${article} ${dreamEn.toLowerCase()}`;
+            document.getElementById('custom-dream').value = formatted;
+            updateDreamPreview();
+        }
+
+        function updateDreamPreview() {
+            const val = document.getElementById('custom-dream').value.trim();
+            const previewEl = document.getElementById('dream-sentence-preview');
+            const topicInput = document.getElementById('g-topic');
+
+            if (val) {
+                const sentence = `My life goal is to become ${val}.`;
+                previewEl.innerHTML = `<span style="color: var(--primary); font-weight: 700; font-size: 1.1rem;">"${sentence}"</span>`;
+                // Pre-fill Stage 4 topic sentence as scaffolding bridge
+                if (!topicInput.value) {
+                    topicInput.value = sentence;
+                    syncGuidedToParagraph();
+                }
+            } else {
+                previewEl.textContent = 'Pilih salah satu kartu impian di atas untuk melihat bagaimana kalimat bahasa Inggrisnya terbentuk!';
+            }
+        }
+
+        /* ==========================================================================
+           STAGE 2: EXPLORATION (SUB-TABS & DIFFERENTIATED MODELS)
+           ========================================================================== */
+        function switchSubTab(index) {
+            document.querySelectorAll('.sub-tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+            document.querySelectorAll('.sub-content').forEach((content, idx) => {
+                content.classList.toggle('active', idx === index);
+            });
+        }
+
+        const modelTexts = {
+            basic: {
+                html: `<span class="hl-topic show"><span class="hl-mechanics">M</span>y life goal is to be a teacher<span class="hl-mechanics">.</span></span> <span class="hl-mechanics">I</span> want this job <span class="hl-connector show">because</span> <span class="hl-mechanics">I</span> like helping children learn<span class="hl-mechanics">.</span> <span class="hl-connector show"><span class="hl-mechanics">F</span>irst<span class="hl-mechanics">,</span></span> <span class="hl-future show"><span class="hl-mechanics">I</span> will study</span> hard at school<span class="hl-mechanics">.</span> <span class="hl-connector show"><span class="hl-mechanics">N</span>ext<span class="hl-mechanics">,</span></span> <span class="hl-future show"><span class="hl-mechanics">I</span> will read</span> many books every day<span class="hl-mechanics">.</span> <span class="hl-topic show"><span class="hl-connector show"><span class="hl-mechanics">T</span>herefore<span class="hl-mechanics">,</span></span> <span class="hl-mechanics">I</span> believe <span class="hl-mechanics">I</span> can achieve my dream<span class="hl-mechanics">.</span></span>`,
+                translation: `<strong>Terjemahan:</strong> Tujuan hidupku adalah menjadi seorang guru. Aku menginginkan pekerjaan ini karena aku suka membantu anak-anak belajar. Pertama, aku akan belajar giat di sekolah. Selanjutnya, aku akan membaca banyak buku setiap hari. Oleh karena itu, aku percaya aku bisa meraih impianku.`
+            },
+            intermediate: {
+                html: `<span class="hl-topic show"><span class="hl-mechanics">M</span>y life goal is to become a software engineer<span class="hl-mechanics">.</span></span> <span class="hl-mechanics">I</span> choose this career <span class="hl-connector show">because</span> <span class="hl-mechanics">I</span> love technology and want to create useful applications<span class="hl-mechanics">.</span> <span class="hl-connector show"><span class="hl-mechanics">F</span>irst<span class="hl-mechanics">,</span></span> <span class="hl-future show"><span class="hl-mechanics">I</span> will focus</span> on mathematics and computer lessons<span class="hl-mechanics">.</span> <span class="hl-connector show"><span class="hl-mechanics">N</span>ext<span class="hl-mechanics">,</span></span> <span class="hl-future show"><span class="hl-mechanics">I</span> am going to practice</span> coding every weekend<span class="hl-mechanics">.</span> <span class="hl-topic show"><span class="hl-connector show"><span class="hl-mechanics">F</span>inally<span class="hl-mechanics">,</span></span> <span class="hl-mechanics">I</span> hope my future apps can help many people<span class="hl-mechanics">.</span></span>`,
+                translation: `<strong>Terjemahan:</strong> Tujuan hidupku adalah menjadi seorang insinyur perangkat lunak. Aku memilih karier ini karena aku menyukai teknologi dan ingin membuat aplikasi yang bermanfaat. Pertama, aku akan fokus pada pelajaran matematika dan komputer. Selanjutnya, aku akan berlatih pemrograman setiap akhir pekan. Akhirnya, aku berharap aplikasiku di masa depan dapat membantu banyak orang.`
+            },
+            advanced: {
+                html: `<span class="hl-topic show"><span class="hl-mechanics">B</span>ecoming an environmental scientist is my biggest life goal<span class="hl-mechanics">.</span></span> <span class="hl-mechanics">I</span> am passionate about protecting nature <span class="hl-connector show">because</span> climate change threatens our planet<span class="hl-mechanics">.</span> <span class="hl-connector show"><span class="hl-mechanics">T</span>o achieve this<span class="hl-mechanics">,</span></span> <span class="hl-future show"><span class="hl-mechanics">I</span> will improve</span> my science and <span class="hl-mechanics">E</span>nglish skills starting from junior high school<span class="hl-mechanics">.</span> <span class="hl-connector show"><span class="hl-mechanics">M</span>oreover<span class="hl-mechanics">,</span></span> <span class="hl-future show"><span class="hl-mechanics">I</span> am going to join</span> green community projects to gain real experience<span class="hl-mechanics">.</span> <span class="hl-topic show"><span class="hl-connector show"><span class="hl-mechanics">T</span>herefore<span class="hl-mechanics">,</span></span> <span class="hl-mechanics">I</span> am confident that dedication will lead me to success<span class="hl-mechanics">.</span></span>`,
+                translation: `<strong>Terjemahan:</strong> Menjadi ilmuwan lingkungan adalah tujuan hidup terbesarku. Aku bersemangat melindungi alam karena perubahan iklim mengancam planet kita. Untuk mencapainya, aku akan meningkatkan kemampuan sains dan bahasa Inggrisku mulai dari SMP. Selain itu, aku akan bergabung dengan proyek komunitas hijau untuk mendapatkan pengalaman nyata. Oleh karena itu, aku yakin dedikasi akan membawaku menuju kesuksesan.`
+            }
+        };
+
+        let activeHighlights = {
+            topic: true,
+            connector: true,
+            future: true,
+            mechanics: false
+        };
+
+        function selectModelLevel(level, btnEl) {
+            document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            const container = document.getElementById('model-text-container');
+            container.innerHTML = modelTexts[level].html;
+            document.getElementById('model-translation').innerHTML = modelTexts[level].translation;
+            applyHighlightStates();
+        }
+
+        function toggleHighlight(type, btnEl) {
+            activeHighlights[type] = !activeHighlights[type];
+            btnEl.classList.toggle('active', activeHighlights[type]);
+            applyHighlightStates();
+        }
+
+        function applyHighlightStates() {
+            Object.keys(activeHighlights).forEach(type => {
+                document.querySelectorAll(`.hl-${type}`).forEach(span => {
+                    span.classList.toggle('show', activeHighlights[type]);
+                });
+            });
+        }
+
+        /* ==========================================================================
+           STAGE 3: AKTIVITAS 1 (PARAGRAPH SCRAMBLE + DIAGNOSTIC SCAFFOLDING)
+           ========================================================================== */
+        const correctScrambleSentences = [
+            { id: 1, text: "My life goal is to become a professional chef." },
+            { id: 2, text: "I want this profession because I love cooking traditional Indonesian food." },
+            { id: 3, text: "First, I will help my mother in the kitchen every weekend." },
+            { id: 4, text: "Next, I am going to study at a culinary school after graduating." },
+            { id: 5, text: "Therefore, I hope I can open my own restaurant one day." }
+        ];
+
+        let currentScramble = [];
+        let scrambleAttempts = 0;
+
+        function resetScramble() {
+            // Deterministic shuffled initial order so it's never already solved
+            currentScramble = [
+                correctScrambleSentences[2],
+                correctScrambleSentences[0],
+                correctScrambleSentences[4],
+                correctScrambleSentences[1],
+                correctScrambleSentences[3]
+            ];
+            scrambleAttempts = 0;
+            document.getElementById('scramble-feedback').className = 'feedback-box';
+            renderScramble();
+        }
+
+        function renderScramble() {
+            const container = document.getElementById('scramble-container');
+            container.innerHTML = currentScramble.map((item, idx) => `
+                <div class="scramble-item">
+                    <span style="font-weight: 700; color: var(--primary); min-width: 24px;">${idx + 1}.</span>
+                    <span class="scramble-text">${item.text}</span>
+                    <div class="scramble-actions">
+                        <button class="move-btn" onclick="moveScramble(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Geser ke Atas">▲</button>
+                        <button class="move-btn" onclick="moveScramble(${idx}, 1)" ${idx === currentScramble.length - 1 ? 'disabled' : ''} title="Geser ke Bawah">▼</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function moveScramble(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= currentScramble.length) return;
+            const temp = currentScramble[index];
+            currentScramble[index] = currentScramble[targetIndex];
+            currentScramble[targetIndex] = temp;
+            renderScramble();
+        }
+
+        function checkScrambleOrder() {
+            scrambleAttempts++;
+            const fb = document.getElementById('scramble-feedback');
+            const isCorrect = currentScramble.every((item, idx) => item.id === idx + 1);
+
+            if (isCorrect) {
+                fb.className = 'feedback-box success show';
+                fb.innerHTML = `
+                    <strong>🎉 Luar Biasa! Urutan Paragraf Sangat Padu!</strong><br>
+                    Kamu berhasil menyusun <em>Topic Sentence</em> (kalimat 1), diikuti alasan dan urutan langkah <em>First → Next</em> (kalimat 2-4), serta ditutup dengan <em>Therefore</em> (kalimat 5).
+                `;
+                return;
+            }
+
+            // Diagnostic analysis: find the first misplaced sentence
+            fb.className = 'feedback-box error show';
+            let diagnosis = "";
+            let hint1 = "";
+            let hint2 = "";
+
+            if (currentScramble[0].id !== 1) {
+                diagnosis = "Kalimat pertama (posisi 1) belum menyatakan tujuan hidup secara umum (<em>Topic Sentence</em>).";
+                hint1 = "<strong>Petunjuk 1:</strong> Ingat konsep <em>Hamburger Paragraph</em>. Roti paling atas harus memperkenalkan impian utamanya terlebih dahulu.";
+                hint2 = "<strong>Petunjuk 2:</strong> Cari kalimat yang diawali dengan frasa <em>'My life goal is...'</em> dan letakkan di posisi nomor 1.";
+            } else if (currentScramble[1].id !== 2) {
+                diagnosis = "Setelah menyatakan tujuan hidup di nomor 1, kalimat nomor 2 seharusnya menjelaskan <strong>alasan (because)</strong> sebelum masuk ke langkah-langkah.";
+                hint1 = "<strong>Petunjuk 1:</strong> Pembaca perlu tahu mengapa kamu memilih profesi tersebut sebelum tahu rencanamu.";
+                hint2 = "<strong>Petunjuk 2:</strong> Pindahkan kalimat yang mengandung kata <em>'because'</em> ke posisi nomor 2.";
+            } else if (currentScramble[4].id !== 5) {
+                diagnosis = "Kalimat penutup (posisi 5) belum berada di akhir paragraf.";
+                hint1 = "<strong>Petunjuk 1:</strong> Kalimat penutup biasanya diawali kata hubung kesimpulan seperti <em>Therefore,</em> (Oleh karena itu).";
+                hint2 = "<strong>Petunjuk 2:</strong> Geser kalimat yang diawali <em>'Therefore, I hope...'</em> ke posisi paling bawah (nomor 5).";
+            } else {
+                diagnosis = "Perhatikan urutan kata penghubung langkah (<em>Connectors</em>) di bagian tengah paragraf.";
+                hint1 = "<strong>Petunjuk 1:</strong> Dalam bahasa Inggris, urutan langkah dimulai dari <em>First,</em> (Pertama) lalu diikuti <em>Next,</em> (Selanjutnya).";
+                hint2 = "<strong>Petunjuk 2:</strong> Pastikan kalimat <em>'First, I will...'</em> berada di posisi 3 dan <em>'Next, I am going to...'</em> di posisi 4.";
+            }
+
+            fb.innerHTML = `
+                <strong>🔍 Diagnosis Kesalahan (Percobaan ke-${scrambleAttempts}):</strong><br>
+                ${diagnosis}
+                <div class="hint-step">${hint1}</div>
+                ${scrambleAttempts >= 2 ? `<div class="hint-step">${hint2}</div>` : `<p style="font-size:0.85rem; margin-top:0.5rem;"><em>Coba perbaiki dulu berdasarkan Petunjuk 1. Jika masih keliru, Petunjuk 2 yang lebih spesifik akan terbuka!</em></p>`}
+            `;
+        }
+
+        /* ==========================================================================
+           STAGE 3: AKTIVITAS 2 (DIAGNOSTIC QUIZ WITH LAYERED SCAFFOLDING)
+           ========================================================================== */
+        const quizData = [
+            {
+                id: 'q1',
+                question: '1. Manakah penulisan kalimat utama (Topic Sentence) yang paling tepat sesuai kaidah huruf kapital dan tanda baca?',
+                options: [
+                    {
+                        text: 'i want to be a doctor in the future',
+                        correct: false,
+                        diagnosis: 'Terdapat 3 kesalahan mekanik penulisan pada pilihan ini: awal kalimat tidak kapital, kata ganti "I" huruf kecil, dan tidak ada tanda titik di akhir.',
+                        hint1: 'Periksa huruf pertama pada awal kalimat dan kata ganti orang pertama ("I" = saya).',
+                        hint2: 'Kata "I" selalu ditulis kapital di mana pun posisinya, dan kalimat berita wajib diakhiri tanda titik (.).'
+                    },
+                    {
+                        text: 'I want to be a doctor in the future.',
+                        correct: true,
+                        explanation: 'Tepat! Awal kalimat dan kata ganti "I" menggunakan huruf kapital, serta diakhiri tanda baca titik (.).'
+                    },
+                    {
+                        text: 'I want to be a Doctor in the future,',
+                        correct: false,
+                        diagnosis: 'Nama profesi umum ("doctor") di tengah kalimat tidak perlu huruf kapital, dan kalimat ini diakhiri tanda koma (,), bukan titik.',
+                        hint1: 'Perhatikan tanda baca di akhir kalimat. Apakah kalimat ini sudah selesai atau masih bersambung?',
+                        hint2: 'Gunakan tanda titik (.) di akhir kalimat pernyataan, dan tulis kata "doctor" dengan huruf kecil.'
+                    }
+                ]
+            },
+            {
+                id: 'q2',
+                question: '2. Perhatikan kalimat berikut: "First, I will _____ English every day to achieve my goal." Kata kerja yang tepat untuk melengkapi bagian rumpang adalah...',
+                options: [
+                    {
+                        text: 'studying',
+                        correct: false,
+                        diagnosis: 'Kata kerja berakhiran "-ing" (studying) tidak boleh langsung mengikuti modal "will".',
+                        hint1: 'Ingat aturan Future Tense: subjek + will + kata kerja bentuk dasar (Verb 1).',
+                        hint2: 'Hilangkan akhiran "-ing" pada kata "studying" untuk mendapatkan bentuk dasarnya.'
+                    },
+                    {
+                        text: 'studied',
+                        correct: false,
+                        diagnosis: '"Studied" adalah kata kerja bentuk lampau (Verb 2/3), sedangkan "will" menyatakan rencana masa depan.',
+                        hint1: 'Kata "will" selalu diikuti oleh kata kerja bentuk pertama (Verb 1) tanpa perubahan.',
+                        hint2: 'Pilih bentuk dasar dari kata belajar (tanpa akhiran -ed atau -ing).'
+                    },
+                    {
+                        text: 'study',
+                        correct: true,
+                        explanation: 'Benar! Setelah modal "will", kita wajib menggunakan kata kerja bentuk pertama (Verb 1): "will study".'
+                    }
+                ]
+            },
+            {
+                id: 'q3',
+                question: '3. Kalimat mana yang menggunakan kata penghubung (Connector) dan tanda baca yang tepat?',
+                options: [
+                    {
+                        text: 'I want to be a pilot, because I love traveling around the world.',
+                        correct: false,
+                        diagnosis: 'Kata hubung "because" yang berada di tengah kalimat tidak memerlukan tanda koma sebelumnya.',
+                        hint1: 'Perhatikan penggunaan tanda koma (,) sebelum kata "because".',
+                        hint2: 'Hapus tanda koma sebelum kata "because", atau periksa penggunaan tanda koma setelah kata urutan seperti "Next,".'
+                    },
+                    {
+                        text: 'Next, I am going to join a science club at school.',
+                        correct: true,
+                        explanation: 'Sempurna! Kata penghubung urutan di awal kalimat ("Next,") diikuti oleh tanda koma sebelum subjek kalimat.'
+                    },
+                    {
+                        text: 'Next I am going to join a science club at school',
+                        correct: false,
+                        diagnosis: 'Kata hubung urutan "Next" di awal kalimat membutuhkan tanda koma (,), dan akhir kalimat belum diberi tanda titik (.).',
+                        hint1: 'Perhatikan jeda setelah kata "Next" dan penutup di akhir kalimat.',
+                        hint2: 'Tambahkan tanda koma setelah "Next" (Next,) dan tanda titik (.) di akhir kalimat.'
+                    }
+                ]
+            },
+            {
+                id: 'q4',
+                question: '4. "My life goal is to become an entrepreneur. I want to build my own business. ______" Kalimat penutup (Concluding Sentence) yang paling padu untuk melengkapi paragraf tersebut adalah...',
+                options: [
+                    {
+                        text: 'Yesterday, I bought a new notebook.',
+                        correct: false,
+                        diagnosis: 'Kalimat ini menceritakan kejadian kemarin (Past Tense) dan tidak menyimpulkan harapan masa depan tentang tujuan hidup.',
+                        hint1: 'Kalimat penutup harus menyimpulkan seluruh paragraf atau menyatakan harapan/keyakinan.',
+                        hint2: 'Cari kalimat yang menggunakan kata hubung kesimpulan seperti "Therefore," (Oleh karena itu).'
+                    },
+                    {
+                        text: 'Therefore, I will work hard and never give up on my dream.',
+                        correct: true,
+                        explanation: 'Tepat sekali! Kalimat ini menutup paragraf dengan menyimpulkan tekad penulis menggunakan kata hubung "Therefore,".'
+                    },
+                    {
+                        text: 'Because my father is a farmer.',
+                        correct: false,
+                        diagnosis: 'Ini adalah klausa terpotong (fragment) yang diawali "Because" tanpa induk kalimat, sehingga tidak bisa berdiri sebagai penutup.',
+                        hint1: 'Sebuah kalimat utuh harus memiliki subjek dan predikat yang lengkap, bukan hanya anak kalimat.',
+                        hint2: 'Pilih kalimat lengkap yang diawali dengan "Therefore,".'
+                    }
+                ]
+            }
+        ];
+
+        const quizAttempts = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map(q => {
+                quizAttempts[q.id] = 0;
+                return `
+                    <div class="quiz-question-card" id="card-${q.id}">
+                        <div class="quiz-prompt">${q.question}</div>
+                        <div class="options-grid">
+                            ${q.options.map((opt, oIdx) => `
+                                <button class="option-btn" id="${q.id}-opt-${oIdx}" onclick="handleQuizAnswer('${q.id}', ${oIdx})">
+                                    ${String.fromCharCode(65 + oIdx)}. ${opt.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="feedback-box" id="fb-${q.id}"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleQuizAnswer(qId, optIndex) {
+            const question = quizData.find(q => q.id === qId);
+            const selectedOption = question.options[optIndex];
+            const fbBox = document.getElementById(`fb-${qId}`);
+            const btnEl = document.getElementById(`${qId}-opt-${optIndex}`);
+
+            // Reset button styles for this question
+            question.options.forEach((_, idx) => {
+                const b = document.getElementById(`${qId}-opt-${idx}`);
+                b.classList.remove('selected-wrong', 'selected-correct');
+            });
+
+            if (selectedOption.correct) {
+                btnEl.classList.add('selected-correct');
+                // Disable all options once answered correctly
+                question.options.forEach((_, idx) => {
+                    document.getElementById(`${qId}-opt-${idx}`).disabled = true;
+                });
+                fbBox.className = 'feedback-box success show';
+                fbBox.innerHTML = `<strong>✅ Jawaban Benar!</strong><br>${selectedOption.explanation}`;
+            } else {
+                quizAttempts[qId]++;
+                btnEl.classList.add('selected-wrong');
+                fbBox.className = 'feedback-box error show';
+                fbBox.innerHTML = `
+                    <strong>⚠️ Belum Tepat — Mari Analisis Bersama (Percobaan ke-${quizAttempts[qId]}):</strong><br>
+                    ${selectedOption.diagnosis}
+                    <div class="hint-step"><strong>💡 Petunjuk Scaffolding 1:</strong> ${selectedOption.hint1}</div>
+                    ${quizAttempts[qId] >= 2 ? `<div class="hint-step"><strong>🔑 Petunjuk Scaffolding 2:</strong> ${selectedOption.hint2}</div>` : ''}
+                    <div style="margin-top: 0.6rem; font-size: 0.88rem; font-weight: 600;">Silakan pilih opsi lain di atas untuk mencoba lagi!</div>
+                `;
+            }
+        }
+
+        /* ==========================================================================
+           STAGE 4: WRITING STUDIO (DIFFERENTIATION & RULE-BASED AUTO-CHECKER)
+           ========================================================================== */
+        function setWritingMode(mode) {
+            writingMode = mode;
+            document.getElementById('mode-card-guided').classList.toggle('active', mode === 'guided');
+            document.getElementById('mode-card-independent').classList.toggle('active', mode === 'independent');
+
+            const guidedEditor = document.getElementById('guided-editor');
+            const paraLabel = document.getElementById('paragraph-label');
+
+            if (mode === 'guided') {
+                guidedEditor.style.display = 'grid';
+                paraLabel.textContent = 'Hasil Paragraf Utuh (Otomatis tergabung dari kolom di atas):';
+                syncGuidedToParagraph();
+            } else {
+                guidedEditor.style.display = 'none';
+                paraLabel.textContent = 'Tulis Paragraf "My Life Goal" Secara Mandiri (Minimal 4 kalimat):';
+            }
+        }
+
+        function syncGuidedToParagraph() {
+            if (writingMode !== 'guided') return;
+            const parts = [
+                document.getElementById('g-topic').value.trim(),
+                document.getElementById('g-reason').value.trim(),
+                document.getElementById('g-plan1').value.trim(),
+                document.getElementById('g-plan2').value.trim(),
+                document.getElementById('g-conclusion').value.trim()
+            ].filter(Boolean);
+
+            document.getElementById('final-paragraph').value = parts.join(' ');
+        }
+
+        function insertPhrase(phrase) {
+            const target = lastFocusedInput || (writingMode === 'guided' ? document.getElementById('g-topic') : document.getElementById('final-paragraph'));
+            const start = target.selectionStart || target.value.length;
+            const end = target.selectionEnd || target.value.length;
+            const text = target.value;
+
+            target.value = text.substring(0, start) + phrase + text.substring(end);
+            target.focus();
+            target.selectionStart = target.selectionEnd = start + phrase.length;
+
+            if (writingMode === 'guided' && target.id !== 'final-paragraph') {
+                syncGuidedToParagraph();
+            }
+        }
+
+        function clearWriting() {
+            ['g-topic', 'g-reason', 'g-plan1', 'g-plan2', 'g-conclusion', 'final-paragraph'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('checker-report').classList.remove('show');
+            showToast('Area menulis telah dibersihkan.');
+        }
+
+        function evaluateWriting() {
+            const text = document.getElementById('final-paragraph').value.trim();
+            const reportBox = document.getElementById('checker-report');
+            const checklistEl = document.getElementById('checklist-results');
+            const scoreEl = document.getElementById('score-display');
+
+            if (!text) {
+                showToast('Tuliskan paragrafmu terlebih dahulu sebelum memeriksa!');
+                return;
+            }
+
+            // Split sentences cleanly
+            const rawSentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 0);
+            const sentenceCount = rawSentences.length;
+
+            // Rule 1: Minimum 4 sentences
+            const hasMinSentences = sentenceCount >= 4;
+
+            // Rule 2: Capitalization at start of each sentence & standalone "I"
+            const allStartCapital = rawSentences.every(s => /^[A-Z]/.test(s));
+            const hasLowercaseI = /\bi\b/.test(text);
+            const goodCapitalization = allStartCapital && !hasLowercaseI;
+
+            // Rule 3: Ending punctuation
+            const endsWithPunctuation = /[.!?]$/.test(text);
+
+            // Rule 4: Target vocabulary / Topic & Future Tense
+            const hasGoalVocab = /\b(goal|want to|hope to|dream|become|future)\b/i.test(text);
+            const hasFutureVocab = /\b(will|going to)\b/i.test(text);
+
+            // Rule 5: Connectors
+            const hasConnector = /\b(because|first|next|then|finally|so|therefore|moreover)\b/i.test(text);
+
+            const checks = [
+                {
+                    pass: hasMinSentences,
+                    label: `<strong>Jumlah Kalimat (${sentenceCount} kalimat):</strong> ${hasMinSentences ? 'Memenuhi syarat minimal 4 kalimat padu.' : 'Tambahkan minimal ' + (4 - sentenceCount) + ' kalimat lagi agar struktur burger (Topic, Supporting, Concluding) lengkap.'}`
+                },
+                {
+                    pass: goodCapitalization,
+                    label: `<strong>Huruf Kapital (Capitalization):</strong> ${goodCapitalization ? 'Semua awal kalimat dan kata ganti "I" sudah kapital.' : (!allStartCapital ? 'Periksa kembali awal setiap kalimat setelah tanda titik, pastikan diawali huruf kapital.' : 'Ditemukan kata "i" huruf kecil. Ubah menjadi huruf kapital "I".')}`
+                },
+                {
+                    pass: endsWithPunctuation,
+                    label: `<strong>Tanda Baca Akhir (Punctuation):</strong> ${endsWithPunctuation ? 'Paragraf ditutup dengan tanda titik (.) dengan rapi.' : 'Jangan lupa menutup kalimat terakhir dengan tanda titik (.).'}`
+                },
+                {
+                    pass: hasGoalVocab && hasFutureVocab,
+                    label: `<strong>Struktur Bahasa (Goal & Future Tense):</strong> ${(hasGoalVocab && hasFutureVocab) ? 'Sudah memuat pernyataan tujuan hidup dan rencana masa depan (will / going to).' : 'Pastikan kamu menggunakan frasa tujuan hidup (<em>want to / life goal</em>) dan rencana (<em>will / am going to</em>).'}`
+                },
+                {
+                    pass: hasConnector,
+                    label: `<strong>Kata Penghubung (Connectors):</strong> ${hasConnector ? 'Bagus! Paragraf menggunakan kata hubung (seperti <em>because, first, next, therefore</em>).' : 'Tambahkan kata penghubung (seperti <em>because, First, Next, Therefore</em>) agar antarkalimat mengalir.'}`
+                }
+            ];
+
+            const passedCount = checks.filter(c => c.pass).length;
+            const score = Math.round((passedCount / checks.length) * 100);
+
+            let predicate = 'Perlu Perbaikan';
+            if (score === 100) predicate = 'Sangat Baik (Siap Dikumpulkan!)';
+            else if (score >= 80) predicate = 'Baik (Sedikit Penyempurnaan)';
+            else if (score >= 60) predicate = 'Cukup (Ayo Lengkapi)';
+
+            scoreEl.innerHTML = `<span class="score-badge">Skor Kesiapan: ${score}/100 — ${predicate}</span>`;
+            checklistEl.innerHTML = checks.map(c => `
+                <div class="check-item">
+                    <span>${c.pass ? '✅' : '⚠️'}</span>
+                    <div>${c.label}</div>
+                </div>
+            `).join('');
+
+            reportBox.classList.add('show');
+            reportBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /* ==========================================================================
+           CLIPBOARD & EXPORT UTILITIES (Iframe-safe execCommand)
+           ========================================================================== */
+        function copyParagraph() {
+            const name = document.getElementById('student-name').value.trim() || 'Siswa Kelas 8';
+            const cls = document.getElementById('student-class').value.trim() || '-';
+            const para = document.getElementById('final-paragraph').value.trim();
+
+            const fullText = `MY LIFE GOAL (ENGLISH WRITING - GRADE 8)\nNama: ${name} | Kelas: ${cls}\n\n${para}`;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = fullText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Paragraf berhasil disalin ke clipboard!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function downloadTxt() {
+            const name = document.getElementById('student-name').value.trim() || 'Siswa_Kelas_8';
+            const cls = document.getElementById('student-class').value.trim() || '-';
+            const para = document.getElementById('final-paragraph').value.trim();
+
+            const content = `=========================================\nMY LIFE GOAL - ENGLISH WRITING (GRADE 8)\n=========================================\nNama  : ${name}\nKelas : ${cls}\n\nParagraf:\n${para}\n=========================================`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Life_Goal_${name.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File .txt berhasil diunduh!');
+        }
+
+        /* ==========================================================================
+           INITIALIZATION ON WINDOW LOAD
+           ========================================================================== */
+        window.onload = function() {
+            // Initialize Stage 2 default model
+            selectModelLevel('basic', document.querySelector('.level-btn'));
+            // Initialize Stage 3 Scramble & Quiz
+            resetScramble();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
